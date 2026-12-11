@@ -33,7 +33,6 @@
             Stop losing your favorite photos. Kinfold organizes them beautifully, securely, and privately.
         </p>
 
-        <!-- BUTTON -->
         <button type="button" onclick="goToUploadPage()" class="w-full px-8 py-4 bg-[#F4511E] text-white font-semibold rounded-full shadow-lg hover:bg-[#d84315] transition-all">
             Start 2-Day Free Trial
         </button>
@@ -41,7 +40,7 @@
         <p class="mt-12 text-sm text-gray-500">🔒 100% Private. Your photos are yours, forever.</p>
     </div>
 
-    <!-- PAGE 2: UPLOAD PAGE (Hidden by default using inline style) -->
+    <!-- PAGE 2: UPLOAD PAGE -->
     <div id="upload-page" style="display: none; flex-direction: column; align-items: center; width: 100%; max-width: 28rem; text-align: center;">
         
         <h1 class="text-3xl font-bold text-[#F4511E] mb-2">Your Album</h1>
@@ -66,7 +65,7 @@
 
     <!-- JAVASCRIPT -->
     <script>
-        // 1. SCREEN SWITCHING (Explicitly attached to window)
+        // 1. SCREEN SWITCHING
         window.goToUploadPage = function() {
             document.getElementById('landing-page').style.display = 'none';
             document.getElementById('upload-page').style.display = 'flex';
@@ -77,18 +76,18 @@
             document.getElementById('landing-page').style.display = 'flex';
         }
 
-        // 2. SETUP DATABASE
+        // 2. SETUP DATABASE (FIXED VARIABLE NAME: db)
         const supabaseUrl = "https://nexusmmbbleizfcxhliu.supabase.co";
         const supabaseKey = "sb_publishable_YRupY93SDLpKgxP1c-1XKg_zH35vziV";
-        let supabase;
+        let db;
         
         try {
-            supabase = window.supabase.createClient(supabaseUrl, supabaseKey);
+            db = window.supabase.createClient(supabaseUrl, supabaseKey);
         } catch(e) {
             console.log("Database loading...");
         }
 
-        // 3. UPLOAD FUNCTION
+        // 3. UPLOAD FUNCTION (FIXED VARIABLE NAME: db)
         window.uploadPhoto = async function() {
             const fileInput = document.getElementById('file-input');
             const uploadText = document.getElementById('upload-text');
@@ -101,16 +100,15 @@
 
             uploadText.innerText = "Uploading...";
 
-            const { error } = await supabase.storage.from('photos').upload(fileName, file);
+            const { error } = await db.storage.from('photos').upload(fileName, file);
 
             if (error) {
-                alert("Error uploading photo!");
-                console.error(error);
+                alert("Error uploading photo! " + error.message);
                 uploadText.innerText = "Add a Photo";
                 return;
             }
 
-            const { data } = supabase.storage.from('photos').getPublicUrl(fileName);
+            const { data } = db.storage.from('photos').getPublicUrl(fileName);
             
             document.getElementById('uploaded-image').src = data.publicUrl;
             document.getElementById('image-container').style.display = 'flex'; 
