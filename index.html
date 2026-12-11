@@ -33,6 +33,7 @@
             Stop losing your favorite photos. Kinfold organizes them beautifully, securely, and privately.
         </p>
 
+        <!-- BUTTON -->
         <button type="button" onclick="goToUploadPage()" class="w-full px-8 py-4 bg-[#F4511E] text-white font-semibold rounded-full shadow-lg hover:bg-[#d84315] transition-all">
             Start 2-Day Free Trial
         </button>
@@ -40,7 +41,7 @@
         <p class="mt-12 text-sm text-gray-500">🔒 100% Private. Your photos are yours, forever.</p>
     </div>
 
-    <!-- PAGE 2: UPLOAD PAGE -->
+    <!-- PAGE 2: UPLOAD PAGE (Hidden by default using inline style) -->
     <div id="upload-page" style="display: none; flex-direction: column; align-items: center; width: 100%; max-width: 28rem; text-align: center;">
         
         <h1 class="text-3xl font-bold text-[#F4511E] mb-2">Your Album</h1>
@@ -65,7 +66,7 @@
 
     <!-- JAVASCRIPT -->
     <script>
-        // 1. SCREEN SWITCHING
+        // 1. SCREEN SWITCHING (Explicitly attached to window)
         window.goToUploadPage = function() {
             document.getElementById('landing-page').style.display = 'none';
             document.getElementById('upload-page').style.display = 'flex';
@@ -76,7 +77,7 @@
             document.getElementById('landing-page').style.display = 'flex';
         }
 
-        // 2. SETUP DATABASE (FIXED VARIABLE NAME: db)
+        // 2. SETUP DATABASE
         const supabaseUrl = "https://nexusmmbbleizfcxhliu.supabase.co";
         const supabaseKey = "sb_publishable_YRupY93SDLpKgxP1c-1XKg_zH35vziV";
         let db;
@@ -87,7 +88,7 @@
             console.log("Database loading...");
         }
 
-        // 3. UPLOAD FUNCTION (FIXED VARIABLE NAME: db)
+        // 3. UPLOAD FUNCTION
         window.uploadPhoto = async function() {
             const fileInput = document.getElementById('file-input');
             const uploadText = document.getElementById('upload-text');
@@ -103,7 +104,8 @@
             const { error } = await db.storage.from('photos').upload(fileName, file);
 
             if (error) {
-                alert("Error uploading photo! " + error.message);
+                alert("Error uploading photo!");
+                console.error(error);
                 uploadText.innerText = "Add a Photo";
                 return;
             }
